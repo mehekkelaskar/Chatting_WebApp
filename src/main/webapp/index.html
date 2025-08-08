@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<textarea rows="5" cols="50" placeholder="Enter code or any content" id="userinput"></textarea>
+<button onclick="sendMsg()">Send</button>
+<div id="rec"></div>
+
+<script>
+    var socket = new WebSocket("ws://localhost:8080/WebSocketDemo/app");
+
+    socket.onopen = function() {
+        console.log("Connection established");
+    };
+
+    socket.onmessage = function(event) {
+        document.getElementById("rec").innerText = event.data;
+    };
+
+    function sendMsg() {
+        var temp = document.getElementById("userinput").value;
+        socket.send(temp);
+    }
+</script>
+
+</body>
+</html>
